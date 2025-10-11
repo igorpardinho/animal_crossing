@@ -2,7 +2,7 @@ import fastify from "fastify";
 import { AppError } from "./errors/app.errors";
 import { materialRoutes } from "./modules/material/material.routes";
 import { ZodError } from "zod";
-
+import cors from "@fastify/cors"
 export const app = fastify({
   logger: {
     level: "info",
@@ -16,6 +16,8 @@ export const app = fastify({
     },
   },
 });
+
+app.register(cors,{origin:"http://localhost:3000"})
 
 app.setErrorHandler((error, request, reply) => {
   app.log.error(
