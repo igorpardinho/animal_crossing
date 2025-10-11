@@ -7,7 +7,7 @@ const materialService = new MaterialService();
 const materialBaseSchema = z.object({
   name: z.string(),
   category: z.string(),
-  quantity: z.number(),
+  quantity: z.number().default(0).optional(),
   imageUrl: z.string().optional(),
 });
 const paramsSchema = z.object({ id: z.coerce.number() });
